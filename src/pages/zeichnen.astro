@@ -1,0 +1,32 @@
+---
+// Nur für den Video-Export der Zeichen-Animation (scripts/zeichen-video.mjs). Nicht verlinkt.
+---
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Gröppel zeichnen</title>
+<style>html,body{margin:0;background:#fffcf3}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>
+  import '@fontsource/gluten/800.css';
+  import { lade, Zeichner, planeTon } from '../scripts/groeppel-zeichnen';
+  const { plan, bild } = await lade();
+  const z = new Zeichner(document.getElementById('c') as HTMLCanvasElement, plan, bild);
+  z.render(0);
+  (window as any).dauer = plan.ende;
+  (window as any).bildBei = (t: number) => z.render(t);
+  // Ton offline berechnen und als WAV (base64) zurückgeben
+  (window as any).tonWav = async () => {
+    const rate = 48000, ctx = new OfflineAudioContext(2, Math.ceil(rate * (plan.ende + 0.6)), rate);
+    planeTon(ctx, plan, 0.05, ctx.destination);
+    const buf = await ctx.startRendering();
+    const n = buf.length, kan = [buf.getChannelData(0), buf.getChannelData(1)];
+    const dv = new DataView(new ArrayBuffer(44 + n * 4));
+    const s = (o: number, t: string) => [...t].forEach((c, i) => dv.setUint8(o + i, c.charCodeAt(0)));
+    s(0, 'RIFF'); dv.setUint32(4, 36 + n * 4, true); s(8, 'WAVEfmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 2, true);
+    dv.setUint32(24, rate, true); dv.setUint32(28, rate * 4, true); dv.setUint16(32, 4, true); dv.setUint16(34, 16, true); s(36, 'data'); dv.setUint32(40, n * 4, true);
+    for (let i = 0; i < n; i++) for (let k = 0; k < 2; k++) dv.setInt16(44 + i * 4 + k * 2, Math.max(-1, Math.min(1, kan[k][i])) * 32767, true);
+    const bytes = new Uint8Array(dv.buffer); let bin = ''; for (let i = 0; i < bytes.length; i += 32768) bin += String.fromCharCode(...bytes.subarray(i, i + 32768));
+    return btoa(bin);
+  };
+  (window as any).bereit = true;
+</script>
+</body></html>

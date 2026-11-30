@@ -24,13 +24,14 @@ export type Tuer = {
   audio?: string;            // eigene Audiodatei
   video?: string;            // eigenes Video (mit #t=start,ende für einen Ausschnitt)
   antwort?: string;          // Rätsel-Lösung, erscheint erst auf Knopfdruck
+  animation?: boolean;       // Zeichen-Animation: ein Stift zeichnet Gröppel
   form: 'fenster' | 'tuer' | 'rund' | 'luke' | 'gross';
 };
 
 export const tuerchen: Tuer[] = [
   { tag: 1, art: 'hoeren', form: 'tuer', titel: 'Herzlich willkommen!',
-    text: 'Schön, dass du da bist! Ab heute öffnet sich hier jeden Tag ein Türchen. Dahinter warten Ausmalbilder, Geheimnisse, Rätsel und das ganze Hörbuch „Gröppel und Picky bei den Indianern“, Kapitel für Kapitel. Zum Einstimmen gibt es heute schon mal die Hörprobe.',
-    audio: '/media/hoerprobe-band1.mp3', bild: '/img/advent/figuren-kerzen.webp', alt: 'Gröppel und Picky mit Kerzen auf dem Kopf' },
+    text: 'Schau mal, da wird gerade jemand gezeichnet! Schön, dass du da bist! Ab heute öffnet sich hier jeden Tag ein Türchen. Dahinter warten Ausmalbilder, Geheimnisse, Rätsel und das ganze Hörbuch „Gröppel und Picky bei den Indianern“, Kapitel für Kapitel. Zum Einstimmen gibt es heute schon mal die Hörprobe.',
+    animation: true, audio: '/media/hoerprobe-band1.mp3', bild: '/img/advent/figuren-kerzen.webp', alt: 'Gröppel und Picky mit Kerzen auf dem Kopf' },
   { tag: 2, art: 'ausmalen', form: 'fenster', titel: 'Ausmalbild: Der Weihnachtsbaum',
     text: 'Gröppel und Picky schmücken den Baum. Na ja, Gröppel guckt vor allem, was im Geschenk ist. Drucke das Bild aus und mal es so bunt an, wie du magst.',
     bild: '/img/advent/ausmalbild-weihnachtsbaum.webp', alt: 'Ausmalbild: Gröppel und Picky vor dem Weihnachtsbaum', pdf: 'Ausmalbild-Weihnachtsbaum.pdf' },

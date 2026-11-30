@@ -1,7 +1,7 @@
 // Sitemap für Suchmaschinen: listet alle Seiten außer 404 und der Erinnerungs-Bestätigung.
 import type { APIRoute } from 'astro';
 
-const ausgeschlossen = ['/404/', '/erinnerung/'];
+const ausgeschlossen = ['/404/', '/erinnerung/', '/zeichnen/'];
 
 export const GET: APIRoute = ({ site }) => {
   const seiten = Object.keys(import.meta.glob('./**/*.astro'))
