@@ -29,6 +29,10 @@ const datumText = (tag: number) =>
       <span class="eyebrow">Adventskalender {adventJahr}</span>
       <h1>Gröppels <span>Winterdorf</span></h1>
       <p class="advent-lead" data-lead>Hinter jedem Fenster wartet eine Überraschung. Jeden Tag darfst du ein neues Türchen öffnen.</p>
+      <div class="advent-knoepfe">
+        <button type="button" class="ton-knopf" data-geraeusche aria-pressed="true">🔊 Geräusche an</button>
+        <button type="button" class="ton-knopf" data-spieluhr aria-pressed="false">🎵 Spieluhr</button>
+      </div>
       <div class="advent-sterne" aria-label="Extra-Türchen">
         {bonus.map(t => (
           <button type="button" class="stern tuer" data-tag={t.tag} aria-label={`Extra-Türchen am ${datumText(t.tag)}`}>
@@ -115,6 +119,10 @@ const datumText = (tag: number) =>
   .advent-kopf h1 span { color: var(--sun) }
   .advent-lead { max-width: 46ch; font-size: 1.15rem; color: #dfe8ff }
   .advent-sterne { display: flex; gap: 14px; margin-top: 6px }
+  .advent-knoepfe { display: flex; flex-wrap: wrap; gap: 10px }
+  .ton-knopf { font: 700 .95rem/1 var(--body); padding: 9px 14px; border-radius: 999px; border: 2px solid rgba(255,255,255,.6); background: rgba(255,255,255,.1); color: #fff; cursor: pointer }
+  .ton-knopf[aria-pressed="true"] { background: var(--sun); color: #1d2420; border-color: #1d2420 }
+  .ton-knopf[data-spieluhr][aria-pressed="true"]::after { content: " ♪"; display: inline-block; animation: funkeln 1.2s ease-in-out infinite }
 
   .advent-dorf { position: relative; z-index: 2; margin-top: 28px }
   .haeuser { list-style: none; margin: 0 auto; padding: 0; max-width: 940px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px 18px; align-items: end }
@@ -212,6 +220,7 @@ const datumText = (tag: number) =>
 
 <script>
   import '../scripts/groeppel-zeichnen';
+  import { oeffnen, boing, geraeuscheAn, setzeGeraeusche, spieluhrStart, spieluhrStopp, spieluhrLaeuft, spieluhrLeise } from '../scripts/advent-ton';
   const root = document.querySelector<HTMLElement>('.advent')!;
   const jahr = Number(root.dataset.jahr);
   const params = new URLSearchParams(location.search);
@@ -252,7 +261,17 @@ const datumText = (tag: number) =>
   const inhalt = dialog.querySelector<HTMLElement>('.advent-inhalt')!;
   dialog.querySelector('.zu')!.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close() });
-  dialog.addEventListener('close', () => inhalt.querySelectorAll('audio, video').forEach(m => (m as HTMLMediaElement).pause()));
+  dialog.addEventListener('close', () => { inhalt.querySelectorAll('audio, video').forEach(m => (m as HTMLMediaElement).pause()); spieluhrLeise(false) });
+
+  // Geräusche (gemerkt) und Spieluhr (nur auf Knopfdruck)
+  const gKnopf = root.querySelector<HTMLButtonElement>('[data-geraeusche]')!, sKnopf = root.querySelector<HTMLButtonElement>('[data-spieluhr]')!;
+  const gZeigen = () => { const an = geraeuscheAn(); gKnopf.setAttribute('aria-pressed', String(an)); gKnopf.textContent = an ? '🔊 Geräusche an' : '🔇 Geräusche aus' };
+  gZeigen();
+  gKnopf.addEventListener('click', () => { setzeGeraeusche(!geraeuscheAn()); gZeigen() });
+  sKnopf.addEventListener('click', () => {
+    if (spieluhrLaeuft()) spieluhrStopp(); else spieluhrStart();
+    sKnopf.setAttribute('aria-pressed', String(spieluhrLaeuft()));
+  });
 
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -261,7 +280,7 @@ const datumText = (tag: number) =>
       const rest = tag - tagHeute;
       const blase = b.parentElement?.querySelector<HTMLElement>('.blase');
       const text = tagHeute === 0 ? 'Noch nicht! Erst ab 1. Dezember.' : rest === 1 ? 'Noch nicht! Morgen ist es so weit.' : `Noch nicht! Noch ${rest}× schlafen.`;
-      b.classList.remove('zu-frueh'); void b.offsetWidth; b.classList.add('zu-frueh');
+      b.classList.remove('zu-frueh'); void b.offsetWidth; b.classList.add('zu-frueh'); boing();
       if (blase) { blase.textContent = text; blase.classList.add('zeigen'); clearTimeout(Number(blase.dataset.t)); blase.dataset.t = String(setTimeout(() => blase.classList.remove('zeigen'), 1800)) }
       else b.setAttribute('aria-label', text);
       return;
@@ -270,6 +289,7 @@ const datumText = (tag: number) =>
     b.classList.add('offen');
     merken(tag);
     if (!schonOffen && !ruhig) funken(b);
+    if (!schonOffen) oeffnen();
     setTimeout(() => zeigen(tag), schonOffen || ruhig ? 0 : 650);
   }
 
@@ -282,6 +302,8 @@ const datumText = (tag: number) =>
       (e.currentTarget as HTMLElement).hidden = true;
       inhalt.querySelector<HTMLElement>('.loesung')!.hidden = false;
     });
+    // Läuft hinter dem Türchen etwas zum Hören oder Sehen, macht die Spieluhr Pause
+    if (inhalt.querySelector('audio, video, groeppel-zeichnen')) spieluhrLeise(true);
     dialog.showModal();
   }
 
