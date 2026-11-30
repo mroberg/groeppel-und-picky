@@ -78,6 +78,7 @@ const datumText = (tag: number) =>
       <h2>{t.titel}</h2>
  {t.animation ? <groeppel-zeichnen autostart></groeppel-zeichnen> : t.bild && <img class="bild" src={t.bild} alt={t.alt ?? ''} loading="lazy" />}
       {t.text && <p>{t.text}</p>}
+      {t.bild2 && <img class="bild" src={t.bild2} alt={t.alt2 ?? ''} loading="lazy" />}
       {t.antwort && <><button type="button" class="btn alt" data-loesung>Lösung zeigen</button><p class="loesung" hidden>{t.antwort}</p></>}
       {t.audio && <audio controls preload="none" src={t.audio}></audio>}
       {t.video && <video controls playsinline preload="metadata" src={t.video}></video>}

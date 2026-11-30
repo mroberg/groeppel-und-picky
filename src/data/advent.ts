@@ -19,6 +19,8 @@ export type Tuer = {
   text?: string;
   bild?: string;             // Bild im Türchen und im Fenster
   alt?: string;
+  bild2?: string;            // zweites Bild im Türchen
+  alt2?: string;
   pdf?: string;              // Ausmalbild zum Download (Dateiname in /ausmalbilder/)
   youtube?: string;          // Link zum Kapitel auf YouTube
   audio?: string;            // eigene Audiodatei
@@ -33,8 +35,8 @@ export const tuerchen: Tuer[] = [
     text: 'Schau mal, da wird gerade jemand gezeichnet! Schön, dass du da bist! Ab heute öffnet sich hier jeden Tag ein Türchen. Dahinter warten Ausmalbilder, Geheimnisse, Rätsel und das ganze Hörbuch „Gröppel und Picky bei den Indianern“, Kapitel für Kapitel. Zum Einstimmen gibt es heute schon mal die Hörprobe.',
     animation: true, audio: '/media/hoerprobe-band1.mp3', bild: '/img/advent/figuren-kerzen.webp', alt: 'Gröppel und Picky mit Kerzen auf dem Kopf' },
   { tag: 2, art: 'ausmalen', form: 'fenster', titel: 'Ausmalbild: Der Weihnachtsbaum',
-    text: 'Gröppel und Picky schmücken den Baum. Na ja, Gröppel guckt vor allem, was im Geschenk ist. Drucke das Bild aus und mal es so bunt an, wie du magst.',
-    bild: '/img/advent/ausmalbild-weihnachtsbaum.webp', alt: 'Ausmalbild: Gröppel und Picky vor dem Weihnachtsbaum', pdf: 'Ausmalbild-Weihnachtsbaum.pdf' },
+    text: 'Gröppel und Picky schmücken den Baum. Na ja, Gröppel guckt vor allem, was im Geschenk ist. So bunt sieht es bei uns aus. Drucke dir das Ausmalbild aus und mal es so an, wie du magst.',
+    bild: '/img/advent/weihnachtsbaum-farbig.webp', alt: 'Gröppel und Picky vor dem Weihnachtsbaum', pdf: 'Ausmalbild-Weihnachtsbaum.pdf' },
   { tag: 3, art: 'geheimnis', form: 'rund', titel: 'Psst! Ein Geheimnis über Gröppel',
     text: 'Gröppel hat einen blauen Wecker. Und der fällt jeden Morgen vom Tisch. Mal war es angeblich der Wind, mal ein Erdbeben (natürlich nur in Gröppels Hütte!), und einmal soll es sogar hineingeregnet haben. Die Wahrheit? Gröppel haut ihn selbst runter, wenn er klingelt. Picky weiß das natürlich ganz genau.',
     bild: '/img/groeppel.webp', alt: 'Gröppel' },
@@ -46,7 +48,7 @@ export const tuerchen: Tuer[] = [
     youtube: '', bild: '/img/szene-01.webp', alt: 'Szene aus Kapitel 1' },
   { tag: 6, art: 'bild', form: 'gross', titel: '2. Advent und Nikolaus!',
     text: 'Zwei Kerzen brennen, und heute ist auch noch Nikolaus! Gröppel und Picky haben dem Weihnachtsmann im Schnee schon zugewunken. Hier ist das Bild zum Ausmalen.',
-    bild: '/img/advent/advent-2-kerzen.webp', alt: 'Gröppel und Picky mit je einer Kerze auf dem Kopf', pdf: 'Ausmalbild-Weihnachtsmann.pdf' },
+    bild: '/img/advent/advent-2-kerzen.webp', alt: 'Gröppel und Picky mit je einer Kerze auf dem Kopf', bild2: '/img/advent/weihnachtsmann-farbig.webp', alt2: 'Der Weihnachtsmann winkt Gröppel und Picky am Schneemann zu', pdf: 'Ausmalbild-Weihnachtsmann.pdf' },
   { tag: 7, art: 'geheimnis', form: 'tuer', titel: 'Psst! Ein Geheimnis über Picky',
     text: 'Picky ist der vernünftigste Vogel weit und breit. Aber es gibt einen Trick, mit dem man ihn zu fast allem überreden kann: Man muss ihm nur versprechen, dass er Autogramme geben darf. Genau so hat Gröppel ihn in Professor Einfreds Labor gelockt.',
     bild: '/img/picky.webp', alt: 'Picky' },
@@ -57,8 +59,8 @@ export const tuerchen: Tuer[] = [
     text: 'Im Frühjahr 2027 geht es weiter: Gröppel und Picky landen mitten auf hoher See bei den Piraten. Hier ist ein erstes Häppchen.',
     video: '/media/teaser-band2.mp4#t=0,25' },
   { tag: 10, art: 'ausmalen', form: 'fenster', titel: 'Ausmalbild: Die Gänsejagd',
-    text: 'Gröppel denkt schon an den Weihnachtsbraten. Die Gans findet das gar nicht lustig und rennt, was das Zeug hält!',
-    bild: '/img/advent/ausmalbild-gaensejagd.webp', alt: 'Ausmalbild: Gröppel jagt eine Gans', pdf: 'Ausmalbild-Gaensejagd.pdf' },
+    text: 'Gröppel denkt schon an den Weihnachtsbraten. Die Gans findet das gar nicht lustig und rennt, was das Zeug hält! Das Bild gibt es auch zum Ausmalen.',
+    bild: '/img/advent/gaensejagd-farbig.webp', alt: 'Gröppel jagt eine Gans, Picky fliegt hinterher', pdf: 'Ausmalbild-Gaensejagd.pdf' },
   { tag: 11, art: 'hoeren', form: 'tuer', titel: 'Kapitel 3: Verschollen in der Zeit',
     text: 'Ein Blitz, ein Piepen, und plötzlich ist alles anders. Wo sind Gröppel und Picky gelandet?',
     youtube: '', bild: '/img/szene-03.webp', alt: 'Szene aus Kapitel 3' },
