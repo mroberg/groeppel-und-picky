@@ -6,6 +6,7 @@ import '@fontsource/gluten/700.css';
 import '@fontsource/gluten/800.css';
 import '../styles/global.css';
 import Social from '../components/Social.astro';
+import { adventEnde } from '../data/advent';
 
 interface Props { title?: string; description?: string; image?: string; noindex?: boolean; jsonld?: object | object[]; ogType?: string }
 const {
@@ -62,6 +63,11 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       </nav>
     </div>
   </header>
+  {!path.startsWith('/adventskalender') && (
+    <a class="advent-hinweis" href="/adventskalender/" data-ende={adventEnde} hidden>
+      <span aria-hidden="true">🎄</span> <b>Adventskalender:</b> Jeden Tag ein Türchen mit Hörbuch-Kapiteln, Ausmalbildern und Geheimnissen <span aria-hidden="true">→</span>
+    </a>
+  )}
   <main id="inhalt">
     <slot />
   </main>
@@ -72,5 +78,13 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       <Social />
     </div>
   </footer>
+  <script>
+    // Adventskalender-Hinweis nur in der Adventszeit zeigen (30.11. bis Ende laut src/data/advent.ts)
+    const a = document.querySelector<HTMLElement>('.advent-hinweis');
+    if (a) {
+      const heute = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(new Date());
+      if (heute >= '2026-11-30' && heute <= a.dataset.ende!) a.hidden = false;
+    }
+  </script>
 </body>
 </html>
