@@ -17,7 +17,7 @@ const marke: Record<string, string> = {
 const datumText = (tag: number) =>
   tag === 31 ? '31. Dezember' : tag === 32 ? '1. Januar' : `${tag}. Dezember`;
 ---
-<Base title="Adventskalender 2026" image="/img/og/start.jpg"
+<Base title="Adventskalender 2026" image="/img/og/adventskalender.jpg"
   description="Der Adventskalender von Gröppel und Picky: Jeden Tag ein Türchen mit Hörbuch-Kapiteln, Ausmalbildern, Geheimnissen und Rätseln.">
   <section class="advent" data-jahr={adventJahr} data-vorschau={vorschauSchluessel}>
     <div class="advent-himmel" aria-hidden="true">
@@ -76,8 +76,9 @@ const datumText = (tag: number) =>
     <template id={`inhalt-${t.tag}`}>
       <span class="eyebrow">{marke[t.art]} · {datumText(t.tag)}</span>
       <h2>{t.titel}</h2>
-      {t.bild && <img class="bild" src={t.bild} alt={t.alt ?? ''} loading="lazy" />}
+ {t.animation ? <groeppel-zeichnen autostart></groeppel-zeichnen> : t.bild && <img class="bild" src={t.bild} alt={t.alt ?? ''} loading="lazy" />}
       {t.text && <p>{t.text}</p>}
+      {t.bild2 && <img class="bild" src={t.bild2} alt={t.alt2 ?? ''} loading="lazy" />}
       {t.antwort && <><button type="button" class="btn alt" data-loesung>Lösung zeigen</button><p class="loesung" hidden>{t.antwort}</p></>}
       {t.audio && <audio controls preload="none" src={t.audio}></audio>}
       {t.video && <video controls playsinline preload="metadata" src={t.video}></video>}
@@ -181,6 +182,10 @@ const datumText = (tag: number) =>
   .advent-inhalt { gap: 14px }
   .advent-inhalt h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); padding-right: 40px }
   .advent-inhalt .bild { width: 100%; max-height: 52vh; object-fit: contain; border-radius: 14px; background: #fff; border: 3px solid #1d2420 }
+  groeppel-zeichnen { position: relative; display: block; border: 3px solid #1d2420; border-radius: 14px; overflow: hidden; background: #fffcf3 }
+  groeppel-zeichnen canvas { display: block; width: 100%; height: auto; aspect-ratio: 1 }
+  .gz-start { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; font: 700 1.05rem/1 var(--body); padding: 12px 20px; border-radius: 999px; border: 3px solid #1d2420; background: var(--orange); color: #1d2420; box-shadow: 3px 3px 0 #1d2420; cursor: pointer }
+  .gz-ton { position: absolute; right: 10px; top: 10px; width: 42px; height: 42px; border-radius: 50%; border: 3px solid #1d2420; background: #fff; cursor: pointer; font-size: 1.1rem }
   .advent-inhalt audio, .advent-inhalt video { width: 100%; border-radius: 12px }
   .advent-inhalt .bald { background: var(--paper-2); border: 2px dashed var(--ink-soft); border-radius: 14px; padding: 12px 14px }
   .advent-inhalt .loesung { font-weight: 700; color: var(--croc-deep); font-size: 1.2rem }
@@ -206,6 +211,7 @@ const datumText = (tag: number) =>
 </style>
 
 <script>
+  import '../scripts/groeppel-zeichnen';
   const root = document.querySelector<HTMLElement>('.advent')!;
   const jahr = Number(root.dataset.jahr);
   const params = new URLSearchParams(location.search);
