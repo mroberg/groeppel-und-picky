@@ -56,6 +56,11 @@ nav.main { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-left: auto }
 nav.main a { font-weight: 700; text-decoration: none; color: var(--ink); padding: 6px 12px; border-radius: 999px }
 nav.main a:hover, nav.main a[aria-current="page"] { background: var(--sun); color: #1d2420 }
 
+/* Adventskalender-Hinweis */
+.advent-hinweis { display: block; text-align: center; padding: 10px 16px; background: #1c3366; color: #fff; text-decoration: none; font-size: 1rem; border-bottom: 3px solid var(--line) }
+.advent-hinweis b { color: var(--sun) }
+.advent-hinweis:hover { background: #26407a }
+
 /* Hero */
 .hero { position: relative; overflow: hidden; background: radial-gradient(ellipse at 70% 40%, color-mix(in srgb, var(--picky) 14%, transparent), transparent 60%) }
 .hero .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: center; padding-block: clamp(32px, 6vw, 72px) }

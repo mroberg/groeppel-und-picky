@@ -1,0 +1,326 @@
+---
+import Base from '../layouts/Base.astro';
+import { tuerchen, youtubePlaylist, adventJahr, vorschauSchluessel } from '../data/advent';
+
+// Feste, gemischte Reihenfolge der Häuser (wie bei einem echten Adventskalender). 24 kommt zum Schluss.
+const reihenfolge = [7, 15, 2, 20, 11, 4, 18, 9, 13, 1, 22, 16, 5, 10, 23, 3, 19, 8, 12, 6, 17, 14, 21, 24];
+const haeuser = reihenfolge.map(n => tuerchen.find(t => t.tag === n)!);
+const bonus = tuerchen.filter(t => t.tag > 24);
+
+const farben = ['#c8453b', '#2f78c8', '#1f7a4c', '#ee8a23', '#7a4fa0', '#b8863b'];
+const daecher = ['#5b2c2a', '#1d3557', '#3b2a1f', '#6b2d2d', '#2d3b2a'];
+
+const marke: Record<string, string> = {
+  hoeren: '🎧 Hörbuch', ausmalen: '🖍️ Ausmalbild', geheimnis: '🤫 Geheimnis', raetsel: '❓ Rätsel',
+  witz: '😄 Witz', bild: '🎄 Adventssonntag', film: '🏴‍☠️ Band 2', gruss: '🎁 Heiligabend',
+};
+const datumText = (tag: number) =>
+  tag === 31 ? '31. Dezember' : tag === 32 ? '1. Januar' : `${tag}. Dezember`;
+---
+<Base title="Adventskalender 2026" image="/img/og/start.jpg"
+  description="Der Adventskalender von Gröppel und Picky: Jeden Tag ein Türchen mit Hörbuch-Kapiteln, Ausmalbildern, Geheimnissen und Rätseln.">
+  <section class="advent" data-jahr={adventJahr} data-vorschau={vorschauSchluessel}>
+    <div class="advent-himmel" aria-hidden="true">
+      <span class="mond"></span>
+    </div>
+    <canvas class="advent-schnee" aria-hidden="true"></canvas>
+
+    <div class="wrap advent-kopf">
+      <span class="eyebrow">Adventskalender {adventJahr}</span>
+      <h1>Gröppels <span>Winterdorf</span></h1>
+      <p class="advent-lead" data-lead>Hinter jedem Fenster wartet eine Überraschung. Jeden Tag darfst du ein neues Türchen öffnen.</p>
+      <div class="advent-sterne" aria-label="Extra-Türchen">
+        {bonus.map(t => (
+          <button type="button" class="stern tuer" data-tag={t.tag} aria-label={`Extra-Türchen am ${datumText(t.tag)}`}>
+            <span class="klappe"><b>{t.tag === 31 ? '31.12.' : '1.1.'}</b></span>
+            <span class="innen" style={t.bild ? `background-image:url(${t.bild})` : undefined}></span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="wrap advent-dorf">
+      <ul class="haeuser">
+        {haeuser.flatMap((t, i) => [
+          t.tag === 24 && <li class="deko" aria-hidden="true"><span class="tanne"></span></li>,
+          <li class:list={['haus', `form-${t.form}`, { gross: t.tag === 24, sonntag: t.form === 'gross' && t.tag !== 24 }]}
+            style={`--wand:${farben[(i * 5) % farben.length]};--dach:${daecher[(i * 3) % daecher.length]};--neig:${(i % 3) - 1}deg`}>
+            {t.form === 'gross' && <span class="dachstern" aria-hidden="true">★</span>}
+            <span class="dach" aria-hidden="true"></span>
+            <span class="wand">
+              <button type="button" class="tuer" data-tag={t.tag} aria-label={`Türchen ${t.tag}`}>
+                <span class="klappe"><b>{t.tag}</b></span>
+                <span class="innen" style={t.bild ? `background-image:url(${t.bild})` : undefined}>
+                  {!t.bild && <i aria-hidden="true">{marke[t.art].split(' ')[0]}</i>}
+                </span>
+              </button>
+              <span class="blase" role="status" aria-live="polite"></span>
+            </span>
+          </li>,
+        ])}
+      </ul>
+      <img class="advent-figuren" src="/img/advent/figuren-kerzen.webp" alt="" width="520" height="505" loading="lazy">
+      <div class="schneehuegel" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="band advent-info">
+    <div class="wrap prose">
+      <h2>So funktioniert's</h2>
+      <p>Tipp auf das Fenster mit der Zahl von heute. Geöffnete Türchen bleiben offen, das merkt sich dein Browser. Türchen von morgen bleiben noch zu, da hilft auch kein Rütteln!</p>
+      <p>Alle paar Tage gibt es ein neues Kapitel aus dem Hörbuch „Gröppel und Picky bei den Indianern“ zum kostenlosen Anhören auf YouTube. Die Ausmalbilder kannst du als PDF herunterladen und ausdrucken. Noch mehr Ausmalbilder findest du unter <a href="/mitmachen/">Mitmachen</a>.</p>
+    </div>
+  </section>
+
+  {tuerchen.map(t => (
+    <template id={`inhalt-${t.tag}`}>
+      <span class="eyebrow">{marke[t.art]} · {datumText(t.tag)}</span>
+      <h2>{t.titel}</h2>
+      {t.bild && <img class="bild" src={t.bild} alt={t.alt ?? ''} loading="lazy" />}
+      {t.text && <p>{t.text}</p>}
+      {t.antwort && <><button type="button" class="btn alt" data-loesung>Lösung zeigen</button><p class="loesung" hidden>{t.antwort}</p></>}
+      {t.audio && <audio controls preload="none" src={t.audio}></audio>}
+      {t.video && <video controls playsinline preload="metadata" src={t.video}></video>}
+      {'youtube' in t && (() => {
+        const url = t.tag === 24 ? youtubePlaylist : t.youtube;
+        return url
+          ? <p><a class="btn" href={url} target="_blank" rel="noopener">▶ {t.tag === 24 ? 'Das ganze Hörbuch auf YouTube' : 'Auf YouTube anhören'}</a><br><small>Öffnet YouTube in einem neuen Fenster.</small></p>
+          : <p class="bald">🎧 Das Kapitel ist gleich da! Schau später noch einmal vorbei.</p>;
+      })()}
+      {t.pdf && <p><a class="btn blue" href={`/ausmalbilder/${t.pdf}`} download>🖍️ Ausmalbild herunterladen (PDF)</a></p>}
+    </template>
+  ))}
+
+  <dialog class="advent-dialog" aria-labelledby="advent-dialog-titel">
+    <button type="button" class="zu" aria-label="Schließen">✕</button>
+    <div class="advent-inhalt stack"></div>
+  </dialog>
+</Base>
+
+<style is:global>
+  .advent { position: relative; overflow: hidden; color: #fff; padding-bottom: 40px;
+    background: radial-gradient(ellipse at 80% 10%, #3a5a9a 0%, transparent 55%), linear-gradient(#0f1d3d 0%, #1c3366 55%, #2b4a86 100%) }
+  .advent-himmel { position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(1.5px 1.5px at 10% 12%, #fff 50%, transparent), radial-gradient(1px 1px at 22% 30%, #fff 50%, transparent),
+      radial-gradient(1.5px 1.5px at 37% 8%, #fff 50%, transparent), radial-gradient(1px 1px at 55% 22%, #fff 50%, transparent),
+      radial-gradient(2px 2px at 68% 6%, #fff 50%, transparent), radial-gradient(1px 1px at 90% 28%, #fff 50%, transparent),
+      radial-gradient(1.5px 1.5px at 4% 40%, #fff 50%, transparent), radial-gradient(1px 1px at 46% 38%, #fff 50%, transparent) }
+  .mond { position: absolute; top: 28px; right: 7%; width: 72px; aspect-ratio: 1; border-radius: 50%; box-shadow: inset -18px 8px 0 0 #fff6cf; filter: drop-shadow(0 0 16px rgba(255, 240, 180, .55)); rotate: -15deg }
+  .advent-schnee { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3 }
+
+  .advent-kopf { position: relative; z-index: 2; padding-top: clamp(28px, 5vw, 56px); display: grid; gap: 10px }
+  .advent-kopf .eyebrow { color: var(--sun) }
+  .advent-kopf h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800 }
+  .advent-kopf h1 span { color: var(--sun) }
+  .advent-lead { max-width: 46ch; font-size: 1.15rem; color: #dfe8ff }
+  .advent-sterne { display: flex; gap: 14px; margin-top: 6px }
+
+  .advent-dorf { position: relative; z-index: 2; margin-top: 28px }
+  .haeuser { list-style: none; margin: 0 auto; padding: 0; max-width: 940px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px 18px; align-items: end }
+  .haus { position: relative; display: grid; justify-items: center; transform: rotate(var(--neig)) }
+  .haus .dach { width: 108%; aspect-ratio: 2.1; background: var(--dach); clip-path: polygon(50% 0, 100% 100%, 0 100%); position: relative; margin-bottom: -1px }
+  .haus .dach::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 38%; background: #fff; clip-path: polygon(50% 0, 72% 100%, 64% 80%, 56% 100%, 46% 82%, 36% 100%, 28% 100%); }
+  .haus .wand { position: relative; width: 100%; aspect-ratio: 1.25; background: var(--wand); border: 3px solid #1d2420; border-top: 0; display: grid; place-items: center;
+    box-shadow: inset 0 -10px 0 rgba(0,0,0,.12) }
+  .haus::after { content: ""; position: absolute; left: -8%; right: -8%; bottom: -9px; height: 16px; background: #f4f8ff; border-radius: 50%; box-shadow: 0 2px 0 rgba(0,0,0,.15) }
+  .haus.sonntag .wand, .haus.gross .wand { box-shadow: inset 0 -10px 0 rgba(0,0,0,.12), 0 0 0 3px var(--sun) }
+  .dachstern { position: absolute; top: -18px; color: var(--sun); font-size: 1.8rem; text-shadow: 0 0 12px #ffe680; z-index: 1; animation: funkeln 2.4s ease-in-out infinite }
+  .haus.gross { grid-column: span 2 }
+  .haus.gross .dach { width: 104%; aspect-ratio: 4.2 }
+  .haus.gross .wand { aspect-ratio: 2.2 }
+  .deko { display: none }
+
+  /* Türchen */
+  .tuer { position: relative; border: 0; padding: 0; background: none; cursor: pointer; perspective: 600px; width: 56%; aspect-ratio: 1; font: inherit }
+  .form-tuer .tuer { width: 46%; aspect-ratio: .62; align-self: end; margin-bottom: 0 }
+  .form-rund .tuer { width: 54% }
+  .form-luke .tuer { width: 64%; aspect-ratio: 1.5 }
+  .haus.gross .tuer { width: 40%; aspect-ratio: 1.1 }
+  .innen, .klappe { position: absolute; inset: 0; border: 3px solid #1d2420; border-radius: 8px }
+  .form-tuer .innen, .form-tuer .klappe { border-radius: 40px 40px 4px 4px; border-bottom: 0 }
+  .form-rund .innen, .form-rund .klappe, .stern .innen, .stern .klappe { border-radius: 50% }
+  .innen { background: radial-gradient(circle, #fff3b0 0%, #ffd34d 55%, #f5a623 100%) center/cover no-repeat; display: grid; place-items: center; font-size: 2rem; overflow: hidden }
+  .tuer.offen .innen { box-shadow: 0 0 26px 8px rgba(255, 214, 90, .75), inset 0 0 12px rgba(255, 200, 60, .6) }
+  .klappe { background: #26385f; display: grid; place-items: center; transform-origin: left center; transition: transform .9s cubic-bezier(.3, 1.4, .5, 1); backface-visibility: hidden; z-index: 1;
+    background-image: linear-gradient(90deg, transparent 47%, #1d2420 47% 53%, transparent 53%), linear-gradient(transparent 47%, #1d2420 47% 53%, transparent 53%), linear-gradient(#3c5d9a, #26385f) }
+  .form-tuer .klappe { background: #7a4a2a linear-gradient(90deg, transparent 20%, rgba(0,0,0,.15) 20% 23%, transparent 23% 77%, rgba(0,0,0,.15) 77% 80%, transparent 80%) }
+  .form-luke .klappe { background: #6b4a2b repeating-linear-gradient(0deg, transparent 0 14px, rgba(0,0,0,.25) 14px 16px) }
+  .form-rund .klappe { background: #3c5d9a radial-gradient(circle, #4f74b8 0 55%, #26385f 56%) }
+  .klappe b { font: 800 clamp(1.1rem, 2.6vw, 1.7rem)/1 var(--display); color: #fff; background: #1d2420; border-radius: 999px; padding: 6px 9px 3px; min-width: 2.1em; text-align: center }
+  .tuer.heute .klappe b { background: var(--orange); animation: puls 1.6s ease-in-out infinite }
+  .tuer.offen .klappe { transform: rotateY(-112deg) }
+  .tuer:hover:not(.offen) .klappe { transform: rotateY(-14deg) }
+  .tuer.zu-frueh { animation: wackeln .5s }
+  .tuer.zu-frueh .klappe { transform: none }
+
+  .stern { width: 64px; aspect-ratio: 1 }
+  .stern .klappe { background: var(--sun) radial-gradient(circle, #fff6c2, #f7d33f 70%) }
+  .stern .klappe b { background: none; color: #1d2420; font-size: .95rem; padding: 0 }
+
+  .blase { position: absolute; bottom: 104%; left: 50%; translate: -50% 0; background: #fff; color: #1d2420; border: 3px solid #1d2420; border-radius: 16px; padding: 6px 10px;
+    font: 700 .9rem/1.2 var(--body); width: max-content; max-width: 130px; text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 4 }
+  .blase.zeigen { opacity: 1 }
+  .blase::after { content: ""; position: absolute; top: 100%; left: 50%; translate: -50% 0; border: 8px solid transparent; border-top-color: #1d2420 }
+
+  .funke { position: fixed; width: 9px; height: 9px; pointer-events: none; z-index: 50; background: #ffe36e; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation: funke .9s ease-out forwards }
+
+  .advent-figuren { position: relative; width: min(220px, 40%); margin: 10px 4% -40px auto; z-index: 3; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)) }
+  .schneehuegel { position: absolute; left: -10%; right: -10%; bottom: -60px; height: 120px; background: #f4f8ff; border-radius: 50% 50% 0 0; z-index: 1 }
+
+  @keyframes puls { 50% { transform: scale(1.15) } }
+  @keyframes wackeln { 20% { transform: rotate(-7deg) } 40% { transform: rotate(6deg) } 60% { transform: rotate(-4deg) } 80% { transform: rotate(2deg) } }
+  @keyframes funkeln { 50% { opacity: .55; transform: scale(.85) } }
+  @keyframes funke { to { transform: translate(var(--dx), var(--dy)) rotate(180deg) scale(.3); opacity: 0 } }
+
+  /* Dialog */
+  .advent-dialog { width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); border: 3px solid #1d2420; border-radius: 22px; padding: 28px 24px 24px; background: var(--paper); color: var(--ink); box-shadow: 8px 8px 0 #1d2420 }
+  .advent-dialog::backdrop { background: rgba(10, 20, 45, .7) }
+  .advent-dialog[open] { animation: aufgehen .35s cubic-bezier(.3, 1.4, .5, 1) }
+  .advent-dialog .zu { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: 3px solid #1d2420; background: #fff; font: 700 1.1rem/1 var(--body); cursor: pointer }
+  .advent-inhalt { gap: 14px }
+  .advent-inhalt h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); padding-right: 40px }
+  .advent-inhalt .bild { width: 100%; max-height: 52vh; object-fit: contain; border-radius: 14px; background: #fff; border: 3px solid #1d2420 }
+  .advent-inhalt audio, .advent-inhalt video { width: 100%; border-radius: 12px }
+  .advent-inhalt .bald { background: var(--paper-2); border: 2px dashed var(--ink-soft); border-radius: 14px; padding: 12px 14px }
+  .advent-inhalt .loesung { font-weight: 700; color: var(--croc-deep); font-size: 1.2rem }
+  .advent-inhalt small { color: var(--ink-soft) }
+  @keyframes aufgehen { from { transform: scale(.7) rotate(-3deg); opacity: 0 } }
+
+  @media (max-width: 860px) {
+    .haeuser { grid-template-columns: repeat(4, 1fr); gap: 30px 14px }
+    .haus.gross { grid-column: 1 / -1 } .haus.gross .tuer { width: 28% } .haus.gross .dach { aspect-ratio: 7 }
+    .deko { display: grid; place-items: end center }
+  }
+  @media (max-width: 560px) {
+    .haeuser { grid-template-columns: repeat(3, 1fr); gap: 28px 12px }
+    .haus.gross .tuer { width: 34% }
+    .advent-figuren { width: 46% }
+    .mond { width: 48px; top: 18px }
+  }
+  .tanne { width: 70%; aspect-ratio: .8; background: #1f7a4c; clip-path: polygon(50% 0, 80% 40%, 68% 40%, 95% 75%, 60% 75%, 60% 100%, 40% 100%, 40% 75%, 5% 75%, 32% 40%, 20% 40%) }
+
+  @media (prefers-reduced-motion: reduce) {
+    .klappe, .tuer.zu-frueh, .tuer.heute .klappe b, .dachstern, .advent-dialog[open], .funke { animation: none !important; transition: none !important }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.advent')!;
+  const jahr = Number(root.dataset.jahr);
+  const params = new URLSearchParams(location.search);
+  const vorschau = params.get('vorschau') === root.dataset.vorschau;
+
+  // Heutiges Datum in Deutschland (auch wenn jemand im Ausland ist)
+  function heute(): { y: number; m: number; d: number } {
+    const fest = vorschau && params.get('datum');
+    if (fest) { const [y, m, d] = fest.split('-').map(Number); return { y, m, d } }
+    const teile = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    const w = (t: string) => Number(teile.find(p => p.type === t)!.value);
+    return { y: w('year'), m: w('month'), d: w('day') };
+  }
+  const h = heute();
+  // Türchen-Tag als fortlaufende Zahl: 1–31 im Dezember, 32 = 1. Januar usw.
+  const tagHeute = h.y < jahr || (h.y === jahr && h.m < 12) ? 0 : h.y === jahr ? h.d : 31 + (h.m === 1 ? h.d : 99);
+  const darf = (tag: number) => (vorschau && !params.get('datum')) || tagHeute >= tag;
+
+  const KEY = `advent-${jahr}-offen`;
+  const lesen = (): number[] => { try { return JSON.parse(localStorage.getItem(KEY) || '[]') } catch { return [] } };
+  const merken = (tag: number) => { try { const s = new Set(lesen()); s.add(tag); localStorage.setItem(KEY, JSON.stringify([...s])) } catch {} };
+
+  if (tagHeute === 0 && !vorschau) {
+    const lead = root.querySelector('[data-lead]');
+    if (lead) lead.textContent = 'Am 1. Dezember geht’s los! Dann darfst du jeden Tag ein Türchen öffnen. Hinter den Fenstern warten Hörbuch-Kapitel, Ausmalbilder, Geheimnisse und Rätsel.';
+  }
+
+  const tueren = [...document.querySelectorAll<HTMLButtonElement>('.tuer')];
+  const offen = new Set(lesen());
+  tueren.forEach(b => {
+    const tag = Number(b.dataset.tag);
+    if (offen.has(tag) && darf(tag)) b.classList.add('offen');
+    if (tag === tagHeute) b.classList.add('heute');
+    b.addEventListener('click', () => klick(b, tag));
+  });
+
+  const dialog = document.querySelector<HTMLDialogElement>('.advent-dialog')!;
+  const inhalt = dialog.querySelector<HTMLElement>('.advent-inhalt')!;
+  dialog.querySelector('.zu')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close() });
+  dialog.addEventListener('close', () => inhalt.querySelectorAll('audio, video').forEach(m => (m as HTMLMediaElement).pause()));
+
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function klick(b: HTMLButtonElement, tag: number) {
+    if (!darf(tag)) {
+      const rest = tag - tagHeute;
+      const blase = b.parentElement?.querySelector<HTMLElement>('.blase');
+      const text = tagHeute === 0 ? 'Noch nicht! Erst ab 1. Dezember.' : rest === 1 ? 'Noch nicht! Morgen ist es so weit.' : `Noch nicht! Noch ${rest}× schlafen.`;
+      b.classList.remove('zu-frueh'); void b.offsetWidth; b.classList.add('zu-frueh');
+      if (blase) { blase.textContent = text; blase.classList.add('zeigen'); clearTimeout(Number(blase.dataset.t)); blase.dataset.t = String(setTimeout(() => blase.classList.remove('zeigen'), 1800)) }
+      else b.setAttribute('aria-label', text);
+      return;
+    }
+    const schonOffen = b.classList.contains('offen');
+    b.classList.add('offen');
+    merken(tag);
+    if (!schonOffen && !ruhig) funken(b);
+    setTimeout(() => zeigen(tag), schonOffen || ruhig ? 0 : 650);
+  }
+
+  function zeigen(tag: number) {
+    const tpl = document.getElementById(`inhalt-${tag}`) as HTMLTemplateElement | null;
+    if (!tpl) return;
+    inhalt.replaceChildren(tpl.content.cloneNode(true));
+    inhalt.querySelector('h2')?.setAttribute('id', 'advent-dialog-titel');
+    inhalt.querySelector('[data-loesung]')?.addEventListener('click', e => {
+      (e.currentTarget as HTMLElement).hidden = true;
+      inhalt.querySelector<HTMLElement>('.loesung')!.hidden = false;
+    });
+    dialog.showModal();
+  }
+
+  function funken(b: HTMLElement) {
+    const r = b.getBoundingClientRect();
+    for (let i = 0; i < 18; i++) {
+      const f = document.createElement('span');
+      f.className = 'funke';
+      const w = Math.random() * Math.PI * 2, d = 50 + Math.random() * 70;
+      f.style.left = `${r.left + r.width / 2}px`; f.style.top = `${r.top + r.height / 2}px`;
+      f.style.setProperty('--dx', `${Math.cos(w) * d}px`); f.style.setProperty('--dy', `${Math.sin(w) * d}px`);
+      f.style.background = ['#ffe36e', '#fff', '#ffb347'][i % 3];
+      document.body.append(f);
+      setTimeout(() => f.remove(), 1000);
+    }
+  }
+
+  // Leise rieselt der Schnee
+  const canvas = root.querySelector<HTMLCanvasElement>('.advent-schnee')!;
+  const ctx = canvas.getContext('2d');
+  if (ctx && !ruhig) {
+    let flocken: { x: number; y: number; r: number; v: number; s: number }[] = [];
+    const groesse = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = root.clientWidth * dpr; canvas.height = root.clientHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(root.clientWidth * root.clientHeight / 9000);
+      flocken = Array.from({ length: n }, () => ({ x: Math.random() * root.clientWidth, y: Math.random() * root.clientHeight, r: 1 + Math.random() * 2.6, v: .3 + Math.random() * .8, s: Math.random() * 6 }));
+    };
+    groesse();
+    addEventListener('resize', groesse);
+    let sichtbar = true;
+    new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting }).observe(root);
+    const schritt = (t: number) => {
+      if (sichtbar) {
+        ctx.clearRect(0, 0, root.clientWidth, root.clientHeight);
+        ctx.fillStyle = 'rgba(255,255,255,.85)';
+        for (const f of flocken) {
+          f.y += f.v; f.x += Math.sin(t / 1400 + f.s) * .35;
+          if (f.y > root.clientHeight) { f.y = -4; f.x = Math.random() * root.clientWidth }
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      requestAnimationFrame(schritt);
+    };
+    requestAnimationFrame(schritt);
+  }
+</script>

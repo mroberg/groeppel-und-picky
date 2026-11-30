@@ -18,6 +18,12 @@ npm run build    # fertige Seite in dist/
 - Ausmalbilder (PDF): `public/ausmalbilder/`
 - Alte WordPress-Adressen werden in `public/.htaccess` weitergeleitet.
 
+## Adventskalender 2026
+
+- Alle Türchen stehen in `src/data/advent.ts`. YouTube-Links bei `youtube` eintragen, die Playlist für den 24.12. bei `youtubePlaylist`.
+- Seite: `/adventskalender/`. Der Hinweis oben auf jeder Seite erscheint vom 30.11. bis `adventEnde` (6.1.2027).
+- Vorschau aller Türchen: `/adventskalender/?vorschau=razetu`, einen bestimmten Tag simulieren: `?vorschau=razetu&datum=2026-12-05`.
+
 ## Bewertungen
 
 - Übernommene Bewertungen (alte Website, Amazon, Thalia): `src/data/bewertungen.ts`
