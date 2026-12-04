@@ -72,7 +72,7 @@ export const tuerchen: Tuer[] = [
     bild: '/img/advent/advent-3-baum.webp', alt: 'Professor Einfred mit drei Kerzen, eine davon auf dem Kopf, davor Gröppel und Picky' },
   { tag: 14, art: 'hoeren', form: 'luke', titel: 'Kapitel 4: Indianer',
     text: 'Gröppel und Picky treffen auf Menschen, die ganz anders leben als sie. Werden sie Freunde?',
-    youtube: '', bild: '/img/szene-10.webp', alt: 'Szene aus Kapitel 4' },
+    youtube: 'https://youtu.be/kD_bTD58smM', bild: '/img/szene-10.webp', alt: 'Szene aus Kapitel 4' },
   { tag: 15, art: 'geheimnis', form: 'fenster', titel: 'Psst! Ein Geheimnis über Professor Einfred',
     text: 'Vor dem RaZeTu hat Professor Einfred die Straußenei-Abpell-Maschine erfunden. Leider liefen die Eier so schnell durch die Maschine, dass sie eins nach dem anderen herausgeschossen kamen. Alle mussten in Deckung gehen! Im Labor riecht es seitdem ein bisschen nach Ei.',
     bild: '/img/einfred.webp', alt: 'Professor Einfred' },
