@@ -10,9 +10,8 @@ export const adventEnde = '2027-01-06';
 export const vorschauSchluessel = 'razetu';
 
 // Alle Hörbuch-Kapitel als YouTube-Playlist (für den 24.12.)
-// Alle Kapitel am Stück. Solange kein vollständiger Playlist-Link vorliegt, baut YouTube
-// aus den einzelnen Videos automatisch eine Wiedergabeliste (watch_videos).
-export const youtubePlaylist = 'https://www.youtube.com/watch_videos?video_ids=oVLmSuBVXyo,8oGMFbdpK7Y,n8zrvZ9ahj4,kD_bTD58smM,LZC14_bDpRI,N-iuRA-2bDQ,9JfzkY0vzpQ,r3dhm9MshCY';
+// Alle Kapitel am Stück (offizielle Playlist)
+export const youtubePlaylist = 'https://www.youtube.com/playlist?list=PLKwBOg6UvTyo';
 
 export type Tuer = {
   tag: number;               // 1–24, Bonus: 31 = Silvester, 32 = Neujahr
