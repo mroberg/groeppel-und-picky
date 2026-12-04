@@ -63,7 +63,7 @@ export const tuerchen: Tuer[] = [
     bild: '/img/advent/gaensejagd-farbig.webp', alt: 'Gröppel jagt eine Gans, Picky fliegt hinterher', pdf: 'Ausmalbild-Gaensejagd.pdf' },
   { tag: 11, art: 'hoeren', form: 'tuer', titel: 'Kapitel 3: Verschollen in der Zeit',
     text: 'Ein Blitz, ein Piepen, und plötzlich ist alles anders. Wo sind Gröppel und Picky gelandet?',
-    youtube: '', bild: '/img/szene-03.webp', alt: 'Szene aus Kapitel 3' },
+    youtube: 'https://youtu.be/n8zrvZ9ahj4', bild: '/img/szene-03.webp', alt: 'Szene aus Kapitel 3' },
   { tag: 12, art: 'witz', form: 'rund', titel: 'Zum Lachen',
     text: 'Wie nennt man einen Schneemann mit Sonnenbrand?',
     antwort: 'Eine Pfütze! 😄' },
