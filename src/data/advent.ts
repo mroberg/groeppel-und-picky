@@ -45,7 +45,7 @@ export const tuerchen: Tuer[] = [
     antwort: 'Der RaZeTu, der Raum-Zeit-Tunnel von Professor Einfred! Probier ihn auf der Startseite doch mal aus.' },
   { tag: 5, art: 'hoeren', form: 'fenster', titel: "Kapitel 1: Los geht's",
     text: 'Heute geht das Hörbuch los! Picky muss Gröppel mal wieder aus dem Bett werfen, und dann wollen die beiden nur ganz kurz bei Professor Einfred vorbeischauen …',
-    youtube: '', bild: '/img/szene-01.webp', alt: 'Szene aus Kapitel 1' },
+    youtube: 'https://youtu.be/oVLmSuBVXyo', bild: '/img/szene-01.webp', alt: 'Szene aus Kapitel 1' },
   { tag: 6, art: 'bild', form: 'gross', titel: '2. Advent und Nikolaus!',
     text: 'Zwei Kerzen brennen, und heute ist auch noch Nikolaus! Gröppel und Picky haben dem Weihnachtsmann im Schnee schon zugewunken. Hier ist das Bild zum Ausmalen.',
     bild: '/img/advent/advent-2-kerzen.webp', alt: 'Gröppel und Picky mit je einer Kerze auf dem Kopf', bild2: '/img/advent/weihnachtsmann-farbig.webp', alt2: 'Der Weihnachtsmann winkt Gröppel und Picky am Schneemann zu', pdf: 'Ausmalbild-Weihnachtsmann.pdf' },
