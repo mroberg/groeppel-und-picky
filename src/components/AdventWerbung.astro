@@ -1,0 +1,104 @@
+---
+// Werbung für den Adventskalender auf der Startseite: ein Band unter dem Hero und
+// einmal am Tag ein Overlay. Beides erscheint nur in der Adventszeit (bis adventEnde).
+import { adventEnde } from '../data/advent';
+const haeuser = [['#c8453b', '#5b2c2a'], ['#2f78c8', '#1d3557'], ['#1f7a4c', '#3b2a1f'], ['#ee8a23', '#6b2d2d'], ['#7a4fa0', '#2d3b2a']];
+---
+<section class="aw-band" data-advent-werbung data-ende={adventEnde} hidden>
+  <div class="wrap aw-inhalt">
+    <div class="stack" style="gap:14px">
+      <span class="eyebrow">Adventskalender 2026</span>
+      <h2 data-aw-titel>Heute öffnet ein neues Türchen!</h2>
+      <p>In Gröppels Winterdorf wartet jeden Tag eine Überraschung: Hörbuch-Kapitel zum kostenlosen Anhören, Ausmalbilder, Geheimnisse und Rätsel.</p>
+      <div class="btns"><a class="btn aw-btn" href="/adventskalender/">🎄 Zum Adventskalender</a></div>
+    </div>
+    <div class="aw-dorf" aria-hidden="true">
+      {haeuser.map(([w, d], i) => (
+        <div class="aw-haus"><span class="aw-dach" style={`background:${d}`}></span><span class="aw-wand" style={`background:${w}`}><span class:list={['aw-fenster', { heute: i === 2 }]} data-aw-nr={i - 2}></span></span></div>
+      ))}
+      <img src="/img/advent/figuren-kerzen.webp" alt="" width="520" height="505" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<dialog class="aw-overlay" aria-labelledby="aw-ov-titel">
+  <button type="button" class="aw-zu" aria-label="Schließen">✕</button>
+  <img src="/img/advent/figuren-kerzen.webp" alt="" width="520" height="505">
+  <span class="eyebrow">Adventskalender</span>
+  <h2 id="aw-ov-titel" data-aw-ov-titel>Türchen wartet auf dich!</h2>
+  <p data-aw-ov-text>Hinter jedem Fenster in Gröppels Winterdorf steckt eine Überraschung. Heute schon geöffnet?</p>
+  <div class="btns"><a class="btn aw-btn" href="/adventskalender/" autofocus>Türchen öffnen</a><button type="button" class="btn alt" data-aw-spaeter>Später</button></div>
+</dialog>
+
+<style>
+  .aw-band { background: radial-gradient(ellipse at 85% 0%, #3a5a9a 0%, transparent 55%), linear-gradient(#14254a, #23407a); color: #fff; border-block: 3px solid #1d2420; position: relative; overflow: hidden }
+  .aw-band .eyebrow { color: var(--sun) }
+  .aw-band h2 { color: #fff } .aw-band p { color: #dfe8ff; max-width: 46ch }
+  .aw-inhalt { display: grid; grid-template-columns: 1fr minmax(0, 480px); gap: 32px; align-items: center; padding-block: clamp(32px, 5vw, 56px) }
+  .aw-btn { background: var(--sun); color: #1d2420 }
+  .aw-dorf { position: relative; display: flex; gap: 8px; align-items: flex-end; padding: 0 30% 14px 0 }
+  .aw-dorf::after { content: ""; position: absolute; left: -20px; right: -40px; bottom: -40px; height: 60px; background: #f4f8ff; border-radius: 50% 50% 0 0 }
+  .aw-dorf img { position: absolute; right: -6px; bottom: 0; width: 32%; z-index: 2; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)) }
+  .aw-haus { flex: 1; display: grid; justify-items: center }
+  .aw-dach { width: 112%; aspect-ratio: 2.1; clip-path: polygon(50% 0, 100% 100%, 0 100%); position: relative }
+  .aw-dach::after { content: ""; position: absolute; inset: 0 0 auto; height: 40%; background: #fff; clip-path: polygon(50% 0, 72% 100%, 60% 80%, 50% 100%, 40% 82%, 28% 100%) }
+  .aw-wand { width: 100%; aspect-ratio: 1.2; border: 3px solid #1d2420; border-top: 0; display: grid; place-items: center }
+  .aw-fenster { width: 54%; aspect-ratio: 1; border: 3px solid #1d2420; border-radius: 6px; display: grid; place-items: center; font: 800 .95rem/1 var(--display); color: #fff;
+    background: linear-gradient(90deg, transparent 45%, #1d2420 45% 55%, transparent 55%), linear-gradient(#3c5d9a, #26385f) }
+  .aw-fenster.heute { background: radial-gradient(circle, #fff3b0, #ffd34d 55%, #f5a623); color: #1d2420; box-shadow: 0 0 22px 6px rgba(255, 214, 90, .7); animation: aw-gluehen 2s ease-in-out infinite }
+  @keyframes aw-gluehen { 50% { box-shadow: 0 0 34px 12px rgba(255, 214, 90, .9) } }
+
+  .aw-overlay { width: min(460px, calc(100vw - 32px)); border: 3px solid #1d2420; border-radius: 22px; padding: 28px 24px 24px; text-align: center; color: #fff; box-shadow: 8px 8px 0 #1d2420;
+    background: radial-gradient(ellipse at 80% 0%, #3a5a9a 0%, transparent 60%), linear-gradient(#0f1d3d, #23407a) }
+  .aw-overlay[open] { display: grid; gap: 12px; justify-items: center; animation: aw-auf .45s cubic-bezier(.3, 1.4, .5, 1) }
+  .aw-overlay::backdrop { background: rgba(10, 20, 45, .55) }
+  .aw-overlay img { width: 170px; margin-top: -4px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)) }
+  .aw-overlay .eyebrow { color: var(--sun) }
+  .aw-overlay h2 { font-size: clamp(1.8rem, 6vw, 2.4rem); color: #fff }
+  .aw-overlay p { color: #dfe8ff }
+  .aw-overlay .btns { justify-content: center; margin-top: 6px }
+  .aw-zu { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%; border: 3px solid #1d2420; background: #fff; cursor: pointer; font: 700 1rem/1 var(--body) }
+  @keyframes aw-auf { from { transform: scale(.6) rotate(-4deg); opacity: 0 } }
+  @media (max-width: 760px) { .aw-inhalt { grid-template-columns: 1fr } .aw-dorf { max-width: 420px } }
+  @media (prefers-reduced-motion: reduce) { .aw-fenster.heute, .aw-overlay[open] { animation: none } }
+</style>
+
+<script>
+  const band = document.querySelector<HTMLElement>('[data-advent-werbung]');
+  const teile = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+  const w = (t: string) => Number(teile.find(p => p.type === t)!.value);
+  const heute = `${w('year')}-${String(w('month')).padStart(2, '0')}-${String(w('day')).padStart(2, '0')}`;
+  if (band && heute >= '2026-11-30' && heute <= band.dataset.ende!) {
+    const tag = w('month') === 12 ? w('day') : 0; // 0: Kalender noch nicht gestartet bzw. Januar
+    const titel = tag === 0 && w('month') === 11 ? 'Morgen geht’s los!' : tag >= 1 && tag <= 24 ? `Heute öffnet Türchen ${tag}!` : 'Frohe Weihnachten!';
+    band.querySelector('[data-aw-titel]')!.textContent = titel;
+    // Zahlen an die Mini-Häuser: das mittlere ist heute
+    band.querySelectorAll<HTMLElement>('[data-aw-nr]').forEach(f => { const n = tag + Number(f.dataset.awNr); f.textContent = tag && n >= 1 && n <= 24 ? String(n) : '' });
+    band.hidden = false;
+
+    // Hero-Sticker zeigt in der Adventszeit auf den Kalender
+    const sticker = document.querySelector<HTMLAnchorElement>('.hero .sticker');
+    if (sticker) { sticker.href = '/adventskalender/'; sticker.innerHTML = 'Advents&shy;kalender!'; sticker.style.background = '#e2312b'; sticker.style.color = '#fff' }
+
+    // Overlay: einmal pro Tag, nicht direkt nach dem Kalender, nicht bei Suchmaschinen-Vorschau
+    const dialog = document.querySelector<HTMLDialogElement>('.aw-overlay');
+    const key = 'advent-overlay';
+    let gesehen = '';
+    try { gesehen = localStorage.getItem(key) || '' } catch {}
+    const vomKalender = document.referrer.includes('/adventskalender');
+    if (dialog && gesehen !== heute && !vomKalender && tag >= 1) {
+      const t = dialog.querySelector('[data-aw-ov-titel]')!, p = dialog.querySelector('[data-aw-ov-text]')!;
+      if (tag <= 24) t.textContent = `Türchen ${tag} wartet auf dich!`;
+      else { t.textContent = 'Alle 24 Türchen sind offen!'; p.textContent = 'Hör das ganze Hörbuch nach, hol dir die Ausmalbilder und schau nach den Extra-Sternen an Silvester und Neujahr.' }
+      const zu = () => dialog.close();
+      dialog.querySelector('.aw-zu')!.addEventListener('click', zu);
+      dialog.querySelector('[data-aw-spaeter]')!.addEventListener('click', zu);
+      dialog.addEventListener('click', e => { if (e.target === dialog) zu() });
+      setTimeout(() => {
+        if (document.querySelector('dialog[open]')) return;
+        dialog.showModal();
+        try { localStorage.setItem(key, heute) } catch {}
+      }, 1500);
+    }
+  }
+</script>

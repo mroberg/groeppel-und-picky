@@ -86,12 +86,10 @@ const datumText = (tag: number) =>
       {t.antwort && <><button type="button" class="btn alt" data-loesung>Lösung zeigen</button><p class="loesung" hidden>{t.antwort}</p></>}
       {t.audio && <audio controls preload="none" src={t.audio}></audio>}
       {t.video && <video controls playsinline preload="metadata" src={t.video}></video>}
-      {'youtube' in t && (() => {
-        const url = t.tag === 24 ? youtubePlaylist : t.youtube;
-        return url
-          ? <p><a class="btn" href={url} target="_blank" rel="noopener">▶ {t.tag === 24 ? 'Das ganze Hörbuch auf YouTube' : 'Auf YouTube anhören'}</a><br><small>Öffnet YouTube in einem neuen Fenster.</small></p>
-          : <p class="bald">🎧 Das Kapitel ist gleich da! Schau später noch einmal vorbei.</p>;
-      })()}
+      {'youtube' in t && (t.youtube
+        ? <p><a class="btn" href={t.youtube} target="_blank" rel="noopener">▶ {t.tag === 24 ? 'Abspann auf YouTube' : 'Auf YouTube anhören'}</a><br><small>Öffnet YouTube in einem neuen Fenster.</small></p>
+        : <p class="bald">🎧 Das Kapitel ist gleich da! Schau später noch einmal vorbei.</p>)}
+      {t.tag === 24 && youtubePlaylist && <p><a class="btn blue" href={youtubePlaylist} target="_blank" rel="noopener">▶ Das ganze Hörbuch auf YouTube</a></p>}
       {t.pdf && <p><a class="btn blue" href={`/ausmalbilder/${t.pdf}`} download>🖍️ Ausmalbild herunterladen (PDF)</a></p>}
     </template>
   ))}
