@@ -54,7 +54,7 @@ export const tuerchen: Tuer[] = [
     bild: '/img/picky.webp', alt: 'Picky' },
   { tag: 8, art: 'hoeren', form: 'rund', titel: 'Kapitel 2: Der Ratzetuu',
     text: 'Im Labor liegt ein seltsames Gerät mit drei bunten Lichtern. Ein Handy? Gröppel will es unbedingt haben …',
-    youtube: '', bild: '/img/szene-02.webp', alt: 'Szene aus Kapitel 2' },
+    youtube: 'https://youtu.be/8oGMFbdpK7Y', bild: '/img/szene-02.webp', alt: 'Szene aus Kapitel 2' },
   { tag: 9, art: 'film', form: 'luke', titel: 'Exklusiv: Ein Blick in Band 2',
     text: 'Im Frühjahr 2027 geht es weiter: Gröppel und Picky landen mitten auf hoher See bei den Piraten. Hier ist ein erstes Häppchen.',
     video: '/media/teaser-band2.mp4#t=0,25' },
